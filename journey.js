@@ -81,7 +81,7 @@
       ['Why must everyone agree on what money is?', ['So everyone accepts it when they trade', 'So it looks pretty', 'So it is heavier'], 0, 'Money works only when everyone accepts it.', 't'],
       ['Which material breaks the rule "you cannot find it free"?', ['🐚 Sea shells', '🪙 Stamped coins', '💵 Printed notes'], 0, 'Shells lie free on the beach.', 't']
     ]},
-    4: { title: 'Stop 4 · The King\'s Stamp', badge: 'Coin Detective', pdf: 'worksheets/arthandvidya_worksheet_ch4.pdf', online: 'worksheet-4.html', qs: [
+    4: { title: 'Stop 4 · Nakabposh\'s Fake Gold', badge: 'Coin Detective', pdf: 'worksheets/arthandvidya_worksheet_ch4.pdf', online: 'worksheet-4.html', qs: [
       ['What did the King put on every real coin?', ['His stamp (mohar)', 'A sticker', 'A flower'], 0, 'The King\'s stamp shows the coin is real.', 'e'],
       ['What is a "mohar" in English?', ['A stamp or seal', 'A sweet', 'A horse'], 0, 'A mohar is a stamp.', 'e'],
       ['Why did the King stamp the coins?', ['So people know they are real and cannot fake them', 'To make them heavy', 'Just for fun'], 0, 'The stamp says: "this coin is real".', 'e'],
@@ -96,9 +96,17 @@
       ['If anyone could make coins at home, what would happen?', ['Too many fakes, and nobody would trust money', 'Everyone would be rich', 'Nothing would change'], 0, 'Money works because it is hard to make.', 't'],
       ['What problem did coins still have?', ['Big amounts were very heavy to carry', 'They melted', 'They rotted'], 0, 'A big sack of coins is heavy! That led to paper notes.', 't'],
       ['Why is a special design (like a lion) used on the stamp?', ['It is hard to copy', 'It looks scary', 'It makes coins lighter'], 0, 'A detailed design is hard for fakers to copy.', 't'],
-      ['A trader says, "My coin has no stamp, but it is extra shiny." What is the smart reply?', ['"No stamp, no deal."', '"Shiny is fine!"', '"Give me two!"'], 0, 'Real money has the stamp.', 't']
+      ['A trader says, "My coin has no stamp, but it is extra shiny." What is the smart reply?', ['"No stamp, no deal."', '"Shiny is fine!"', '"Give me two!"'], 0, 'Real money has the stamp.', 't'],
+      ['Who was the masked man (नकाबपोश) who sold fake gold?', ['Tinku', 'Gopal', 'Mitthu'], 0, 'Tinku again, up to his tricks!', 'e'],
+      ['What was the masked man selling?', ['Fake gold', 'Fresh fruit', 'Toys'], 0, 'Shiny fake gold!', 'e'],
+      ['Why is it hard to spot fake gold just by looking?', ['Fake gold can shine just like real gold', 'Fake gold is always green', 'Real gold is invisible'], 0, 'Shine can fool you, so we need a better check.', 'm'],
+      ['After the fake gold trouble, what did the King make so people could trust money?', ['Coins with his stamp', 'Bigger gold pieces', 'Sea shells'], 0, 'Stamped coins everyone can check.', 'm'],
+      ['Why is a stamped coin better than a lump of gold for buying a mango?', ['Its value is already fixed, no weighing needed', 'It is heavier', 'It tastes better'], 0, 'No cutting, no weighing, just pay!', 'm'],
+      ['A coin is worth what it says because…', ['The King promises its value, and everyone trusts it', 'It is round', 'It is shiny'], 0, 'Trust gives money its value.', 't'],
+      ['What is the BEST way to check if a coin is real?', ['Compare its stamp, size and weight with a real coin', 'See how much it shines', 'Ask the person selling it'], 0, 'Check the facts, not the shine.', 't'],
+      ['Someone sells "gold" very cheap. What should you think?', ['It may be fake, so check first', 'What a lucky day', 'Buy all of it'], 0, 'Too cheap is a warning sign.', 't']
     ]},
-    5: { title: 'Stop 5 · The King\'s First Note', badge: 'Note Detective', pdf: 'worksheets/arthandvidya_worksheet_ch5.pdf', online: 'worksheet-5.html', qs: [
+    5: { title: 'Stop 5 · The King\'s First Paper Note', badge: 'Note Detective', pdf: 'worksheets/arthandvidya_worksheet_ch5.pdf', online: 'worksheet-5.html', qs: [
       ['What happened to Gopal\'s sack of coins?', ['It burst open', 'It flew away', 'It turned into notes'], 0, 'Too many coins, too heavy: the sack burst!', 'e'],
       ['Why was carrying coins hard for big buys?', ['Lots of coins are very heavy', 'Coins are too light', 'Coins melt'], 0, 'Big buys need lots of coins, and they are heavy.', 'e'],
       ['What did the King make so people would not have to carry heavy coins?', ['A paper note', 'A bigger sack', 'A cart'], 0, 'The first paper note!', 'e'],
@@ -114,7 +122,15 @@
       ['How did Vidya spot the fake note?', ['She counted the seals', 'She smelled the note', 'She weighed it'], 0, 'Real notes always have two seals.', 't'],
       ['A note is just paper. Why does it have value?', ['Because the King promises it, and everyone trusts it', 'Because paper is rare', 'Because it is colourful'], 0, 'A note works because people trust who made it.', 't'],
       ['A deal that seems "too good to be true" usually means…', ['There may be a trick, so check first', 'You are very lucky', 'You should buy fast'], 0, 'Smart buyers check before they pay.', 't'],
-      ['Where was the world\'s first paper money made?', ['China', 'The moon', 'Sundergaav'], 0, 'About a thousand years ago in China, because iron coins were too heavy there too.', 't']
+      ['Where was the world\'s first paper money made?', ['China', 'The moon', 'Sundergaav'], 0, 'About a thousand years ago in China, because iron coins were too heavy there too.', 't'],
+      ['Before paper notes, people carried big sacks of…', ['Coins', 'Leaves', 'Feathers'], 0, 'Heavy sacks of coins!', 'e'],
+      ['One paper note can stand for…', ['Many coins', 'One feather', 'Nothing'], 0, 'One light note = many heavy coins.', 'e'],
+      ['Which is lighter to carry?', ['One 100-coin note', '100 coins', 'They weigh the same'], 0, 'The note is much lighter!', 'e'],
+      ['Why was Meena happy after paper notes came?', ['Her bag became light', 'She got free gold', 'Her basket grew bigger'], 0, 'No more heavy basket of coins!', 'm'],
+      ['Why did the King put seals on notes?', ['To show they are real and come from the King', 'To make them pretty', 'To make them heavy'], 0, 'Seals are the King\'s promise.', 'm'],
+      ['A note with only one seal is…', ['Fake', 'Extra valuable', 'A new kind of note'], 0, 'Real notes have two seals.', 'm'],
+      ['What happens if you buy a "too cheap" fake note?', ['You lose your real coins', 'You become rich', 'Nothing at all'], 0, 'Fakes cheat you out of real money.', 't'],
+      ['Why did Tinku\'s trick fail?', ['Vidya checked the seals carefully', 'It rained', 'Tinku fell asleep first'], 0, 'Careful checking beats tricks.', 't']
     ]},
     6: { title: 'Stop 6 · The Treasury Is Empty?!', badge: 'Rumour Buster', pdf: 'worksheets/arthandvidya_worksheet_ch6.pdf', online: 'worksheet-6.html', qs: [
       ['What scary news spread in the kingdom?', ['The treasury (khazana) is empty', 'The King is lost', 'It will rain coins'], 0, 'That was the rumour!', 'e'],
@@ -128,7 +144,16 @@
       ['Someone offers half price for your note because "money will be useless tomorrow". What is the smart move?', ['Do not sell, and check the news from the King\'s office', 'Sell it quickly', 'Give it away free'], 0, 'Never sell in panic. Check first.', 't'],
       ['Who gains when people panic-sell?', ['The person who buys their things cheap', 'The people who sell', 'Nobody'], 0, 'The trickster buys cheap and gains.', 't'],
       ['Why are clues better than rumours?', ['Clues are facts you can check', 'Clues are louder', 'Rumours are always true'], 0, 'Detectives trust facts, not gossip.', 't'],
-      ['A friend says, "Everyone says it, so it must be true!" Is that right?', ['No, many people can repeat a wrong story', 'Yes, always', 'Only if they shout'], 0, 'Lots of people repeating something does not make it true.', 't']
+      ['A friend says, "Everyone says it, so it must be true!" Is that right?', ['No, many people can repeat a wrong story', 'Yes, always', 'Only if they shout'], 0, 'Lots of people repeating something does not make it true.', 't'],
+      ['What does "verify" mean?', ['To check if something is true', 'To shout loudly', 'To sell quickly'], 0, 'Verify = check it is true.', 'e'],
+      ['If you hear a rumour, should you pass it on?', ['No, check it first', 'Yes, tell everyone fast', 'Only to the parrot'], 0, 'Don\'t spread what you haven\'t checked.', 'e'],
+      ['A trickster shouts, "Sell your notes now, quick!" Why "quick"?', ['So you have no time to check', 'Because shops close soon', 'Because notes melt'], 0, 'Hurry is a trickster\'s tool.', 'm'],
+      ['Where can you check if the treasury is really empty?', ['From the King\'s treasury itself', 'From a stranger', 'From market gossip'], 0, 'Go to the official source.', 'm'],
+      ['"Panic" means…', ['Being so scared that you act without thinking', 'Being very happy', 'Saving money'], 0, 'Panic makes people make bad choices.', 'm'],
+      ['Arth hears scary money news. What is the smartest first step?', ['Tell Mumma and check the facts', 'Sell his gullak', 'Hide his coins in the garden'], 0, 'Calm, ask, check.', 'm'],
+      ['If everyone sells their notes cheap because of a rumour, what happens?', ['They lose money and the trickster gains', 'Everyone becomes rich', 'Nothing changes'], 0, 'Panic selling helps only the trickster.', 't'],
+      ['Which question best helps to bust a rumour?', ['"Who said it, and how do they know?"', '"How loud did they say it?"', '"What colour was their hat?"'], 0, 'Ask for the source and the proof.', 't'],
+      ['Why is staying calm a money skill?', ['Calm people don\'t sell their things cheap in fear', 'Calm people get free coins', 'It makes coins shine'], 0, 'A calm mind protects your money.', 't']
     ]}
   };
   var CHEERS = ['Super!', 'Shabaash!', 'Wah!', 'Brilliant!', 'Money smart!', 'Ekdum sahi!'];
@@ -146,10 +171,15 @@
     document.querySelectorAll('.jr-stop[data-stop]').forEach(function (s) { var e = s.querySelector('.jr-earned'), id = s.getAttribute('data-stop'); if (e) e.hidden = !got[id]; s.classList.toggle('done', !!got[id]); });
   }
   /* 10 fresh questions: easy first, then medium, then tricky. Options are shuffled too. */
-  function draw(bank) {
-    var out = [];
+  /* questions seen in this chapter are remembered (shared with the worksheet quiz), so new ones come first */
+  function seenGet(id) { try { return JSON.parse(localStorage.getItem('av-qseen-' + id) || '[]') || []; } catch (e) { return []; } }
+  function seenAdd(id, list) { try { var s = seenGet(id); list.forEach(function (t) { if (s.indexOf(t) < 0) s.push(t); }); localStorage.setItem('av-qseen-' + id, JSON.stringify(s.slice(-200))); } catch (e) {} }
+  function fresh(pool, n, seen) { var a = shuffle(pool.filter(function (q) { return seen.indexOf(q[0]) < 0; })), b = shuffle(pool.filter(function (q) { return seen.indexOf(q[0]) >= 0; })); return a.concat(b).slice(0, n); }
+  function draw(bank, id) {
+    var out = [], seen = seenGet(id);
+    if (bank.every(function (q) { return seen.indexOf(q[0]) >= 0; })) { seen = []; try { localStorage.removeItem('av-qseen-' + id); } catch (e) {} }
     ['e', 'm', 't'].forEach(function (lv) {
-      shuffle(bank.filter(function (q) { return q[4] === lv; })).slice(0, DRAW[lv]).forEach(function (q) {
+      fresh(bank.filter(function (q) { return q[4] === lv; }), DRAW[lv], seen).forEach(function (q) {
         var idx = shuffle(q[1].map(function (_, k) { return k; }));
         out.push([q[0], idx.map(function (k) { return q[1][k]; }), idx.indexOf(q[2]), q[3], lv]);
       });
@@ -159,7 +189,7 @@
   var qz = $('qz'), cur, idx, score, last, qs;
   var LV = { e: '⭐ Easy', m: '⭐⭐ Medium', t: '⭐⭐⭐ Tricky' };
   function open(id) {
-    cur = QUIZ[id]; if (!cur) return; cur.id = id; qs = draw(cur.qs); idx = 0; score = 0; last = document.activeElement;
+    cur = QUIZ[id]; if (!cur) return; cur.id = id; qs = draw(cur.qs, id); seenAdd(id, qs.map(function (q) { return q[0]; })); idx = 0; score = 0; last = document.activeElement;
     $('qz-title').textContent = cur.title; $('qz-end').hidden = true; $('qz-main').hidden = false; qz.hidden = false; document.body.style.overflow = 'hidden'; show();
   }
   function close() { qz.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
@@ -210,13 +240,13 @@
      Every long money story on the channel is matched to its stop (for the Watch button).
      A new long episode that has no stop yet is added as a new stop, with its quiz "coming soon". */
   var KNOWN = { 'oT4PNeUzQI4': 1, 'dYcmpA9nuzo': 2, 'YImd7jMmOrQ': 3 };
-  var MATCH = [[6, /ख़?ज़?ाना|khazana|treasury/i], [4, /मोहर|mohar|stamp/i], [5, /नोट|\bnote/i]];
+  var MATCH = [[6, /ख़?ज़?ाना|khazana|treasury/i], [4, /नकाबपोश|nakabposh|coins were invented|मोहर|mohar|stamp/i], [5, /नोट|\bnote/i]];
   var PICS = ['/images/arth-full.webp', '/images/vidya-full.webp', '/images/mumma-full.webp', '/images/mitthu-full.webp'];
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
   function addAuto(list) {
     var box = $('jr-auto'); if (!box) return;
     var seen = {}, extra = [];
-    list.filter(function (v) { return !v.short && v.pillar === 'money' && !/quiz|challenge|क्विज़|चैलेंज|trailer|teaser|compilation|intro/i.test(v.title); })
+    list.filter(function (v) { return !v.short && v.pillar === 'money' && /money|coins?\b|सिक्क|पैस/i.test(v.title) && !/quiz|challenge|क्विज़|चैलेंज|trailer|teaser|compilation|intro/i.test(v.title); })
       .sort(function (a, b) { return a.date < b.date ? -1 : 1; })
       .forEach(function (v) {
         var stop = KNOWN[v.id];

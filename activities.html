@@ -151,13 +151,13 @@ if(l==='hi'){if(window.AVHindi){AVHindi.on();mark(l)}else{var s=document.createE
     </article>
     <article class="ws-card ac-card">
       <div class="art" style="--bg:#FFE0D2"><img src="/images/coin-lion.webp" alt="" loading="lazy" decoding="async" style="height:150px;width:auto"><span class="ws-badge">Chapter 4</span></div>
-      <div class="txt"><span class="role">Worksheet</span><h2>The King's Stamp</h2>
+      <div class="txt"><span class="role">Worksheet</span><h2>Nakabposh's Fake Gold</h2>
         <p>Real coins carry the King's stamp. Catch the fakes!</p>
         <div class="ac-btns"><a class="btn btn-primary" href="/worksheet-4" data-unlock="sheets" data-unlock-short>Play online</a><a class="btn btn-ghost" href="/worksheets/arthandvidya_worksheet_ch4.pdf" target="_blank" rel="noopener">Print PDF</a></div><a class="ac-watch" data-ch="4" href="https://www.youtube.com/@ArthAndVidya/videos" target="_blank" rel="noopener">▶ Watch the episode</a></div>
     </article>
     <article class="ws-card ac-card">
       <div class="art" style="--bg:#DCE8FF"><img src="/world/p-books.webp" alt="" loading="lazy" decoding="async" style="height:150px;width:auto"><span class="ws-badge">Chapter 5</span></div>
-      <div class="txt"><span class="role">Worksheet</span><h2>The King's First Note</h2>
+      <div class="txt"><span class="role">Worksheet</span><h2>The King's First Paper Note</h2>
         <p>The first paper note, and the two seals.</p>
         <div class="ac-btns"><a class="btn btn-primary" href="/worksheet-5" data-unlock="sheets" data-unlock-short>Play online</a><a class="btn btn-ghost" href="/worksheets/arthandvidya_worksheet_ch5.pdf" target="_blank" rel="noopener">Print PDF</a></div><a class="ac-watch" data-ch="5" href="https://www.youtube.com/@ArthAndVidya/videos" target="_blank" rel="noopener">▶ Watch the episode</a></div>
     </article>
@@ -191,7 +191,7 @@ if(l==='hi'){if(window.AVHindi){AVHindi.on();mark(l)}else{var s=document.createE
     <div><h4>Work with us</h4><a href="/services">Schools &amp; companies</a><a href="/brands">For brands</a><a href="https://www.youtube.com/@ArthAndVidya" target="_blank" rel="noopener">YouTube channel</a></div>
     <div data-ft="help"><h4>Help</h4><a href="/login">Member login</a><a href="/privacy">Privacy Policy</a><a href="/privacy#contact">Contact us</a><a href="/survey">Give feedback</a></div>
   </div>
-  <div class="base"><span>© <span id="yr">2026</span> Arth Vidya · arthvidya.co.in</span><span>Free for every family. We never sell your details.</span></div>
+  <div class="base"><span>© <span id="yr">2026</span> Arth &amp; Vidya. All rights reserved. Characters, stories and artwork belong to Arth &amp; Vidya.</span><span>Free for every family. We never sell your details.</span></div>
 </div></footer>
 <script src="/av-track.js"></script>
 <script src="/nav.js"></script>
@@ -199,9 +199,9 @@ if(l==='hi'){if(window.AVHindi){AVHindi.on();mark(l)}else{var s=document.createE
 <script src="/corners.js" defer></script>
 <script src="/pillars.js"></script>
 <script>/* worksheets keep up with the YouTube money stories: Watch links for chapters 4-6, and new episodes appear with "worksheet coming soon" */
-(function(){if(!window.AVFeed)return;var KNOWN={'oT4PNeUzQI4':1,'dYcmpA9nuzo':2,'YImd7jMmOrQ':3},M=[[6,/ख़?ज़?ाना|khazana|treasury/i],[4,/मोहर|mohar|stamp/i],[5,/नोट|\bnote/i]];
+(function(){if(!window.AVFeed)return;var KNOWN={'oT4PNeUzQI4':1,'dYcmpA9nuzo':2,'YImd7jMmOrQ':3},M=[[6,/ख़?ज़?ाना|khazana|treasury/i],[4,/नकाबपोश|nakabposh|coins were invented|मोहर|mohar|stamp/i],[5,/नोट|\bnote/i]];
 function esc(s){var d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
-AVFeed().then(function(list){var seen={},extra=[];list.filter(function(v){return !v.short&&v.pillar==='money'&&!/quiz|challenge|क्विज़|चैलेंज|trailer|teaser|compilation|intro/i.test(v.title)}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(v){
+AVFeed().then(function(list){var seen={},extra=[];list.filter(function(v){return !v.short&&v.pillar==='money'&&/money|coins?\b|सिक्क|पैस/i.test(v.title)&&!/quiz|challenge|क्विज़|चैलेंज|trailer|teaser|compilation|intro/i.test(v.title)}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(v){
 var n=KNOWN[v.id];if(!n)M.some(function(m){if(m[1].test(v.title)&&!seen[m[0]]){n=m[0];return true}});
 if(n&&!seen[n]){seen[n]=1;var a=document.querySelector('.ac-watch[data-ch="'+n+'"]');if(a&&!KNOWN[v.id])a.href='https://www.youtube.com/watch?v='+encodeURIComponent(v.id)}else if(!n)extra.push(v)});
 var box=document.getElementById('ac-auto');if(box)box.innerHTML=extra.map(function(v,k){return '<article class="ws-card ac-card"><div class="txt"><span class="ac-new">NEW EPISODE</span><h2>'+esc(v.title.split('|')[0].trim())+'</h2><a class="ac-watch" href="https://www.youtube.com/watch?v='+encodeURIComponent(v.id)+'" target="_blank" rel="noopener">▶ Watch the episode</a><br><span class="ac-soon">🔒 Worksheet coming soon</span></div></article>'}).join('')}).catch(function(){})})();</script>

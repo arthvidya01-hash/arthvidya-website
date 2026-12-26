@@ -205,7 +205,12 @@
       '.g-qo.ok{background:#DFF6E4;box-shadow:2px 3px 0 #2B8757}.g-qo.no{background:#FDE3DC;box-shadow:2px 3px 0 #F2643D}.g-qo:disabled{cursor:default}.g-qbar{height:8px;background:#F3E6C6;border-radius:6px;overflow:hidden;margin:4px 0 8px}.g-qopts+.g-say:empty{display:none}.g-qbar i{display:block;height:100%;background:#F6B420;transition:width .3s}';
     document.head.appendChild(st); })();
   function quizGame(i, L) {
-    var qs = shuffle(L.bank).slice(0, L.n || 5).map(function (q) { var idx = shuffle(q[1].map(function (_, k) { return k; })); return [q[0], idx.map(function (k) { return q[1][k]; }), idx.indexOf(q[2]), q[3]]; });
+    /* questions already seen in this chapter (here or in the Journey quiz) come last, so a child gets new ones first */
+    var SK = 'av-qseen-' + G.stop, seen = []; try { seen = JSON.parse(localStorage.getItem(SK) || '[]') || []; } catch (e) {}
+    if (L.bank.every(function (q) { return seen.indexOf(q[0]) >= 0; })) seen = [];
+    var pick = shuffle(L.bank.filter(function (q) { return seen.indexOf(q[0]) < 0; })).concat(shuffle(L.bank.filter(function (q) { return seen.indexOf(q[0]) >= 0; }))).slice(0, L.n || 5);
+    try { pick.forEach(function (q) { if (seen.indexOf(q[0]) < 0) seen.push(q[0]); }); localStorage.setItem(SK, JSON.stringify(seen.slice(-200))); } catch (e) {}
+    var qs = pick.map(function (q) { var idx = shuffle(q[1].map(function (_, k) { return k; })); return [q[0], idx.map(function (k) { return q[1][k]; }), idx.indexOf(q[2]), q[3]]; });
     var at = 0, right = 0, left = 0;
     function show() {
       var q = qs[at]; left = L.secs || 0;
