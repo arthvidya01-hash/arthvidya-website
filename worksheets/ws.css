@@ -1,0 +1,43 @@
+@font-face{font-family:Kodchasan;font-weight:700;src:url(../fonts/kodchasan-latin-700-normal.woff2) format("woff2")}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:#2A2140;background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:0 auto;background:#fff;padding:9mm 12mm 22mm;position:relative;overflow:hidden}
+h1,h2,.bal{font-family:Kodchasan,system-ui,sans-serif;line-height:1.1}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:3px dashed #FFD58A;padding-bottom:4mm}
+.brand{font-family:Kodchasan;font-weight:800;font-size:20px}.brand i{color:#FF9F1C;font-style:normal}
+.stop{background:#14A39A;color:#fff;font-weight:900;font-size:11px;letter-spacing:.08em;padding:5px 11px;border-radius:999px}
+.name{display:flex;gap:6mm;margin-top:4mm;font-weight:800;font-size:12px}
+.name span{flex:1;border-bottom:1.5px solid #bbb;padding-bottom:1mm}
+.title{display:flex;align-items:center;gap:5mm;margin:3mm 0 1mm}
+.title img{height:22mm}
+.title h1{font-size:27px;font-weight:800}
+.title p{color:#6B6380;font-size:12.5px;margin-top:1mm}
+.part{border:2px solid #EEE3CF;border-radius:14px;padding:3.2mm 4mm;margin-top:2.6mm;position:relative}
+.part h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:2mm}
+.part h2 b{background:#FF9F1C;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px}
+.q{font-size:12px;font-weight:700;margin:1.3mm 0 .9mm}
+.opts{display:flex;gap:3mm;flex-wrap:wrap;font-size:11.5px}
+.opts span{border:1.5px solid #CFC6DF;border-radius:999px;padding:1.2mm 3.2mm}
+.opts span::before{content:"○ ";color:#9A8FB0}
+.match{display:grid;grid-template-columns:1fr 26mm 1fr;align-items:center;row-gap:1.6mm;font-size:12px;font-weight:700}
+.match .l,.match .r{border:1.5px solid #CFC6DF;border-radius:10px;padding:1.6mm 3mm;display:flex;align-items:center;gap:6px}
+.match .r{justify-self:end}
+.match .dot{font-size:9px;color:#9A8FB0;text-align:center;letter-spacing:3px}
+.emoji{font-size:18px}
+.draw{border:2px dashed #CFC6DF;border-radius:12px;height:22mm;display:grid;place-items:center;color:#B8AECB;font-size:11px;font-weight:700}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.ticks{display:flex;gap:2.4mm;flex-wrap:wrap;font-size:11.5px;font-weight:700}
+.ticks span{border:1.5px solid #CFC6DF;border-radius:8px;padding:1.4mm 2.6mm}
+.ticks span::before{content:"☐ ";font-size:13px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:2mm;text-align:center;font-size:10.5px;font-weight:800;margin-top:1.5mm}
+.week div{border:1.5px solid #CFC6DF;border-radius:8px;padding:1mm 0 1.5mm;display:grid;justify-items:center;gap:1mm}
+.lines div{border-bottom:1.5px solid #ddd;height:7mm}
+.sign{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-top:2mm;color:#6B6380}
+.foot{position:absolute;left:12mm;right:12mm;bottom:8mm;display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#6B6380}
+.badge{display:flex;align-items:center;gap:3mm;background:#FFF6E2;border-radius:999px;padding:1.5mm 4mm 1.5mm 1.5mm;font-weight:900;color:#6B5320}
+.badge i{width:9mm;height:9mm;border-radius:50%;border:2px dashed #E8B100;display:inline-block}
+.mitthu{position:absolute;right:6mm;top:-9mm;height:15mm}
+.tip{font-size:10.5px;color:#6B6380;margin-top:1mm}
+
+.wk-coin{width:9mm;height:9mm;border-radius:50%;border:1.8px dashed #C9A227;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900;color:#C9A227}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>/*avkeep*/(function () {
+var HOME = 'arthvidya.co.in', W = window;
+function ok(k) { return /^av[-_]/.test(k) && !/^av-keep/.test(k) && k !== 'av-progress-bak'; }
+function collect() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (ok(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+function J(s) { try { return JSON.parse(s); } catch (e) { return undefined; } }
+function uniq(a, f) { var seen = {}, out = []; a.forEach(function (x) { var k = f(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+function sk(x) { return x && x.at ? String(x.at) + (x.t || '') + (x.x || '') : JSON.stringify(x); }
+function kidMerge(a, b) {
+a.stars = Math.max(a.stars || 0, b.stars || 0); a.riddles = Math.max(a.riddles || 0, b.riddles || 0);
+a.videos = a.videos || {}; for (var v in (b.videos || {})) a.videos[v] = Math.max(a.videos[v] || 0, b.videos[v]);
+a.badges = uniq((a.badges || []).concat(b.badges || []), String);
+a.quiz = uniq((a.quiz || []).concat(b.quiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+a.log = uniq((a.log || []).concat(b.log || []), sk).sort(function (x, y) { return y.at - x.at; }).slice(0, 300);
+a.cid = a.cid || b.cid; a.owner = a.owner || b.owner; a.created = Math.min(a.created || 9e15, b.created || 9e15);
+return a;
+}
+function mergeProgress(a, b) {
+if (!b || !b.kids) return a; if (!a || !a.kids) return b;
+var out = JSON.parse(JSON.stringify(a)); b = JSON.parse(JSON.stringify(b));
+var trash = uniq((out.trash || []).concat(b.trash || []), function (t) { return t.id; });
+function binned(k) { return trash.some(function (t) { return t.id === k.id && (t.removedAt || 0) > (k.restoredAt || 0); }); }
+b.kids.forEach(function (k) {
+var m = out.kids.filter(function (x) { return x.id === k.id || (k.cid && x.cid === k.cid); })[0]
+|| out.kids.filter(function (x) { return String(x.name).trim().toLowerCase() === String(k.name).trim().toLowerCase() && (!x.owner || !k.owner || x.owner === k.owner); })[0];
+if (m) kidMerge(m, k); else out.kids.push(k);
+});
+out.kids = out.kids.filter(function (k) { return !binned(k); });
+out.trash = trash.filter(function (t) { return !out.kids.some(function (k) { return k.id === t.id; }); }).slice(0, 12);
+out.parentQuiz = uniq((out.parentQuiz || []).concat(b.parentQuiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+out.seen = { quizAt: Math.max((out.seen || {}).quizAt || 0, (b.seen || {}).quizAt || 0) };
+if (!out.active || !out.kids.some(function (k) { return k.id === out.active; })) out.active = out.kids[0] ? out.kids[0].id : null;
+out.updatedAt = Math.max(out.updatedAt || 0, b.updatedAt || 0, Date.now());
+return out;
+}
+function mergeValue(key, mine, inc) {
+if (mine == null) return inc; if (inc == null || mine === inc) return mine;
+var a = J(mine), b = J(inc);
+if (key === 'av-progress') return JSON.stringify(mergeProgress(a, b));
+if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify(uniq(a.concat(b), sk));
+if (a && b && typeof a === 'object' && typeof b === 'object') { var o = {}, k; for (k in b) o[k] = b[k]; for (k in a) o[k] = a[k]; return JSON.stringify(o); }
+return mine;
+}
+function mergeAll(data) {
+try {
+var cur = collect(); localStorage.setItem('av-keep-bak', JSON.stringify({ at: Date.now(), data: cur }));
+for (var k in data) if (ok(k)) { var v = mergeValue(k, cur[k], data[k]); if (v != null && v !== cur[k]) localStorage.setItem(k, v); }
+} catch (e) {}
+}
+function enc(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+W.AVKEEP = { collect: collect, mergeAll: mergeAll, mergeProgress: mergeProgress };
+var h = location.hostname;
+try {
+if (h === HOME) {
+var m = /(?:^#|&)avkeep=([^&]*)/.exec(location.hash);
+if (m) { var d = J(dec(m[1])); if (d) mergeAll(d); var hh = /&h=([^&]*)/.exec(location.hash); history.replaceState(null, '', location.pathname + location.search + (hh ? '#' + decodeURIComponent(hh[1]) : '')); }
+} else if (h === 'www.' + HOME || h === 'arthandvidya.netlify.app') {
+var g = (sessionStorage.getItem('av-keep-n') || '0|0').split('|'), n = Date.now() - g[1] < 20000 ? +g[0] : 0;
+if (n < 2) {
+sessionStorage.setItem('av-keep-n', (n + 1) + '|' + Date.now());
+var data = collect(), s = JSON.stringify(data), sent = J(localStorage.getItem('av-keep-sent') || '{}') || {};
+var tag = s.length + ':' + s.slice(-40), extra = '';
+if (s !== '{}' && !(sent.tag === tag && sent.n >= 3)) { extra = '#avkeep=' + enc(s) + (location.hash.length > 1 ? '&h=' + encodeURIComponent(location.hash.slice(1)) : ''); localStorage.setItem('av-keep-sent', JSON.stringify({ tag: tag, n: sent.tag === tag ? sent.n + 1 : 1 })); }
+location.replace('https://' + HOME + location.pathname + location.search + (extra || location.hash));
+}
+}
+} catch (e) {}
+})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arth &amp; Vidya | Media Kit</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Kodchasan;font-weight:700;src:url(fonts/kodchasan-latin-700-normal.woff2) format("woff2")}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#2A2140;background:#EEE;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:0 auto;background:#FFF8EC;padding:13mm 14mm;position:relative;overflow:hidden}
+h1,h2,h3,.big{font-family:Kodchasan,system-ui,sans-serif;line-height:1.1}
+.top{display:flex;justify-content:space-between;align-items:flex-start}
+.brand{font-family:Kodchasan;font-weight:800;font-size:28px}.brand i{color:#FF9F1C;font-style:normal}
+.kit{background:#2A2140;color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:6px 12px;border-radius:999px;margin-top:8px}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;align-items:center;margin-top:3mm}
+h1{font-size:33px;font-weight:800}h1 span{color:#14A39A}
+.sub{color:#6B6380;font-size:13.5px;margin-top:8px;line-height:1.5}
+.cast{display:flex;justify-content:center;align-items:flex-end}.cast img{height:58mm;width:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4mm}
+.stats div{background:#fff;border:1px solid #EEE3CF;border-radius:14px;padding:10px;text-align:center}
+.stats b{display:block;font-family:Kodchasan;font-size:26px;color:#0E7C75;line-height:1.1}
+.stats span{font-size:11px;color:#6B6380;font-weight:700}
+.note{font-size:10px;color:#6B6380;margin-top:5px}
+h2{font-size:17px;margin:4.5mm 0 2.5mm}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pill{border-radius:14px;padding:10px;font-size:11px;line-height:1.4}
+.pill b{display:block;font-family:Kodchasan;font-size:14px;margin:2px 0}
+.r{background:#EAF1FF}.n{background:#FFF0E0}.m{background:#E3F6F2}.f{background:#FFE9EF}
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px}
+.aud div{background:#fff;border-radius:12px;padding:10px;border:1px solid #EEE3CF}
+.aud b{display:block;font-size:12.5px;margin-bottom:2px}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rate{background:#fff;border:1px solid #EEE3CF;border-radius:14px;padding:10px;font-size:10.5px;line-height:1.4}
+.rate.pop{border:2px solid #FF9F1C}
+.rate h3{font-size:13.5px}.rate .p{font-family:Kodchasan;font-weight:800;font-size:19px;color:#E07F00;margin:2px 0 4px}
+.rate ul{padding-left:13px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-top:4.5mm}
+.box{background:#fff;border-radius:14px;padding:11px 12px;font-size:11px;line-height:1.5;border:1px solid #EEE3CF}
+.box h3{font-size:14px;margin-bottom:4px}.box ul,.box ol{padding-left:15px}
+.foot{position:absolute;left:14mm;right:14mm;bottom:11mm;background:#2A2140;color:#fff;border-radius:16px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.foot b{font-family:Kodchasan;font-size:17px;color:#FFD58A}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<meta name="theme-color" content="#F5EFE6">
+<meta name="apple-mobile-web-app-title" content="Arth & Vidya">
+<script src="av-track.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div class="brand">Arth <i>&amp;</i> Vidya</div>
+    <div class="kit">MEDIA KIT · NOV 2026</div>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>Riddles, stories &amp; <span>life lessons</span> for kids</h1>
+      <p class="sub">A young, fast-growing cartoon channel for kids aged 4–10 in English and simple Hindi. Arth wants everything NOW, Vidya plans first, and families watch together. Our promise to parents: make your kids sharp-minded, money smart and value-strong.</p>
+    </div>
+    <div class="cast"><img src="images/arth-full.webp" alt=""><img src="images/vidya-full.webp" alt=""></div>
+  </div>
+
+  <div class="stats">
+    <div><b>27</b><span>YouTube subscribers</span></div>
+    <div><b>3,570</b><span>total views</span></div>
+    <div><b>30×</b><span>view growth in 12 days</span></div>
+    <div><b>2–3</b><span>rewatches per viewer</span></div>
+  </div>
+  <p class="note">YouTube figures as of 19 Nov 2026 · channel launched Oct 2026 · views grew from 118 (7 Nov) to 3,570 (19 Nov).</p>
+
+  <h2>Four series</h2>
+  <div class="grid4">
+    <div class="pill r">🧩<b>Riddles &amp; Mysteries</b>Two-part brain-twisters. High comments and replays.</div>
+    <div class="pill n">👵<b>Nana-Nani ki Kahaniyan</b>Birbal, Tenali Rama and classic tales with a value.</div>
+    <div class="pill m">💰<b>Money Stories</b>Saving, needs vs wants and smart spending.</div>
+    <div class="pill f">🪔<b>Festival Stories</b>The stories behind Indian festivals, released before each one.</div>
+  </div>
+
+  <h2>Who watches</h2>
+  <div class="aud">
+    <div><b>👨‍👩‍👧 Parents of kids 4–10</b>Choosing videos that teach a riddle, a value or a money habit.</div>
+    <div><b>🇮🇳 Indian families</b>English and Hindi stories set in Sundergaav, an Indian village.</div>
+    <div><b>💬 WhatsApp-shared</b>Most views come from parents sharing with family and friends.</div>
+  </div>
+
+  <h2>Founding partner rates <span style="font-family:system-ui,sans-serif;font-size:11px;color:#6B6380;font-weight:700">· first 5 brands · valid till 31 Mar 2027 · per video</span></h2>
+  <div class="rates">
+    <div class="rate"><h3>Story Shout-out</h3><div class="p">₹2,500</div><ul><li>Thank-you on closing screen</li><li>Description link</li><li>Instagram mention</li></ul></div>
+    <div class="rate pop"><h3>Story Integration</h3><div class="p">₹8,000</div><ul><li>Product appears naturally in a story</li><li>Script approval</li><li>+ Shout-out</li></ul></div>
+    <div class="rate"><h3>Series Partner</h3><div class="p">from ₹20,000</div><ul><li>"Presented by" across 3–5 videos</li><li>Logo on thumbnails</li><li>30-sec Short for you</li></ul></div>
+    <div class="rate"><h3>Workshop Partner</h3><div class="p">On request</div><ul><li>Co-branded school &amp; society workshops</li><li>Brand on sheets &amp; prizes</li></ul></div>
+  </div>
+
+  <div class="two">
+    <div class="box"><h3>🛡️ Kid-safe promise</h3><ul>
+      <li>Every paid video is marked as paid promotion on YouTube.</li>
+      <li>Family-friendly brands only: no junk food, betting, crypto or adult products.</li>
+      <li>We never tell children to buy, or to ask parents to buy.</li>
+      <li>Story first. Your brand fits in naturally, or we don't do it.</li></ul></div>
+    <div class="box"><h3>🗓️ How it works</h3><ol>
+      <li>Tell us your goal</li><li>Story idea within 3 working days</li><li>You approve the script</li><li>We publish and report results after 7 days</li></ol></div>
+  </div>
+
+  <div class="foot">
+    <div><b>Let's make a story together</b><br>Enquire at arthvidya.co.in/brands</div>
+    <div style="text-align:right">YouTube: @ArthAndVidya<br>arthvidya.co.in</div>
+  </div>
+</div>
+<script src="/wa.js" defer></script>
+</body>
+</html>

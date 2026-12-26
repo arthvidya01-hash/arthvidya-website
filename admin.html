@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>/*avkeep*/(function () {
+var HOME = 'arthvidya.co.in', W = window;
+function ok(k) { return /^av[-_]/.test(k) && !/^av-keep/.test(k) && k !== 'av-progress-bak'; }
+function collect() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (ok(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+function J(s) { try { return JSON.parse(s); } catch (e) { return undefined; } }
+function uniq(a, f) { var seen = {}, out = []; a.forEach(function (x) { var k = f(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+function sk(x) { return x && x.at ? String(x.at) + (x.t || '') + (x.x || '') : JSON.stringify(x); }
+function kidMerge(a, b) {
+a.stars = Math.max(a.stars || 0, b.stars || 0); a.riddles = Math.max(a.riddles || 0, b.riddles || 0);
+a.videos = a.videos || {}; for (var v in (b.videos || {})) a.videos[v] = Math.max(a.videos[v] || 0, b.videos[v]);
+a.badges = uniq((a.badges || []).concat(b.badges || []), String);
+a.quiz = uniq((a.quiz || []).concat(b.quiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+a.log = uniq((a.log || []).concat(b.log || []), sk).sort(function (x, y) { return y.at - x.at; }).slice(0, 300);
+a.cid = a.cid || b.cid; a.owner = a.owner || b.owner; a.created = Math.min(a.created || 9e15, b.created || 9e15);
+return a;
+}
+function mergeProgress(a, b) {
+if (!b || !b.kids) return a; if (!a || !a.kids) return b;
+var out = JSON.parse(JSON.stringify(a)); b = JSON.parse(JSON.stringify(b));
+var trash = uniq((out.trash || []).concat(b.trash || []), function (t) { return t.id; });
+function binned(k) { return trash.some(function (t) { return t.id === k.id && (t.removedAt || 0) > (k.restoredAt || 0); }); }
+b.kids.forEach(function (k) {
+var m = out.kids.filter(function (x) { return x.id === k.id || (k.cid && x.cid === k.cid); })[0]
+|| out.kids.filter(function (x) { return String(x.name).trim().toLowerCase() === String(k.name).trim().toLowerCase() && (!x.owner || !k.owner || x.owner === k.owner); })[0];
+if (m) kidMerge(m, k); else out.kids.push(k);
+});
+out.kids = out.kids.filter(function (k) { return !binned(k); });
+out.trash = trash.filter(function (t) { return !out.kids.some(function (k) { return k.id === t.id; }); }).slice(0, 12);
+out.parentQuiz = uniq((out.parentQuiz || []).concat(b.parentQuiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+out.seen = { quizAt: Math.max((out.seen || {}).quizAt || 0, (b.seen || {}).quizAt || 0) };
+if (!out.active || !out.kids.some(function (k) { return k.id === out.active; })) out.active = out.kids[0] ? out.kids[0].id : null;
+out.updatedAt = Math.max(out.updatedAt || 0, b.updatedAt || 0, Date.now());
+return out;
+}
+function mergeValue(key, mine, inc) {
+if (mine == null) return inc; if (inc == null || mine === inc) return mine;
+var a = J(mine), b = J(inc);
+if (key === 'av-progress') return JSON.stringify(mergeProgress(a, b));
+if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify(uniq(a.concat(b), sk));
+if (a && b && typeof a === 'object' && typeof b === 'object') { var o = {}, k; for (k in b) o[k] = b[k]; for (k in a) o[k] = a[k]; return JSON.stringify(o); }
+return mine;
+}
+function mergeAll(data) {
+try {
+var cur = collect(); localStorage.setItem('av-keep-bak', JSON.stringify({ at: Date.now(), data: cur }));
+for (var k in data) if (ok(k)) { var v = mergeValue(k, cur[k], data[k]); if (v != null && v !== cur[k]) localStorage.setItem(k, v); }
+} catch (e) {}
+}
+function enc(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+W.AVKEEP = { collect: collect, mergeAll: mergeAll, mergeProgress: mergeProgress };
+var h = location.hostname;
+try {
+if (h === HOME) {
+var m = /(?:^#|&)avkeep=([^&]*)/.exec(location.hash);
+if (m) { var d = J(dec(m[1])); if (d) mergeAll(d); var hh = /&h=([^&]*)/.exec(location.hash); history.replaceState(null, '', location.pathname + location.search + (hh ? '#' + decodeURIComponent(hh[1]) : '')); }
+} else if (h === 'www.' + HOME || h === 'arthandvidya.netlify.app') {
+var g = (sessionStorage.getItem('av-keep-n') || '0|0').split('|'), n = Date.now() - g[1] < 20000 ? +g[0] : 0;
+if (n < 2) {
+sessionStorage.setItem('av-keep-n', (n + 1) + '|' + Date.now());
+var data = collect(), s = JSON.stringify(data), sent = J(localStorage.getItem('av-keep-sent') || '{}') || {};
+var tag = s.length + ':' + s.slice(-40), extra = '';
+if (s !== '{}' && !(sent.tag === tag && sent.n >= 3)) { extra = '#avkeep=' + enc(s) + (location.hash.length > 1 ? '&h=' + encodeURIComponent(location.hash.slice(1)) : ''); localStorage.setItem('av-keep-sent', JSON.stringify({ tag: tag, n: sent.tag === tag ? sent.n + 1 : 1 })); }
+location.replace('https://' + HOME + location.pathname + location.search + (extra || location.hash));
+}
+}
+} catch (e) {}
+})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Admin | Arth &amp; Vidya</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2317213A'/><text x='50' y='66' font-size='50' text-anchor='middle' font-family='Arial' font-weight='900' fill='%23F2B632'>A</text></svg>">
+<style>
+:root{--ink:#17213A;--y:#F2B632;--g:#23863A;--r:#C2185B;--line:#E3E1DA;--soft:#F7F5F0;--muted:#6B6B6B}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--soft)}
+button,input,select{font:inherit}
+.gate{max-width:420px;margin:8vh auto;background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 50px -30px rgba(0,0,0,.35)}
+.gate h1{margin:0 0 6px;font-size:24px}
+.gate p{color:var(--muted);margin:0 0 16px}
+.gate label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.gate input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:17px}
+.code{letter-spacing:8px;text-align:center;font-size:24px!important}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff}
+.b.w{width:100%;margin-top:18px;padding:14px}
+.b.l{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.b.y{background:var(--y);color:var(--ink)}
+.b[disabled]{opacity:.55;cursor:wait}
+.msg{margin-top:12px;min-height:1px;font-size:14px}.msg.ok{color:var(--g)}.msg.no{color:var(--r)}
+.qr{display:flex;justify-content:center;margin:14px 0}.qr img{width:200px;height:200px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px}
+.secret{font-family:ui-monospace,Consolas,monospace;font-size:13px;word-break:break-all;background:var(--soft);padding:8px 10px;border-radius:8px}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+.top b{font-size:17px}.top .who{margin-left:auto;font-size:13px;color:#C9CCD6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:4}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:10px;font-weight:600;cursor:pointer;color:var(--muted)}
+.tabs button.on{background:var(--ink);color:#fff}
+main{padding:20px;max-width:1300px;margin:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border-radius:16px;padding:16px;border:1px solid var(--line)}
+.kpi small{display:block;color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kpi b{display:block;font-size:28px;margin-top:4px}.kpi em{font-style:normal;font-size:13px;color:var(--muted)}
+.panel{background:#fff;border-radius:16px;border:1px solid var(--line);padding:16px;margin-top:16px}
+.panel h3{margin:0 0 12px;font-size:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:6px}
+.bars i{flex:1;background:#087FF2;border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars i:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-style:normal;font-size:12px;padding:3px 6px;border-radius:6px;white-space:nowrap}
+.bars.red i{background:#E0567F}
+.bars b{position:absolute;left:0;right:0;height:2px;background:#1E2230;opacity:.6}
+.funnel li b{min-width:70px;text-align:right}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--soft)}
+.list li span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.tools .grow{flex:1;min-width:200px}
+.tools label{display:flex;gap:6px;align-items:center;font-size:14px}
+.count{font-size:13px;color:var(--muted)}
+.tw{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);border-bottom:1px solid var(--line)}
+td.msgc{white-space:pre-wrap;max-width:420px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.yes{background:#E4F4E6;color:var(--g)}.no{background:#F3F3F3;color:#888}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- 1. EMAIL -->
+<section class="gate" id="g-email" hidden>
+  <h1>🔐 Admin login</h1>
+  <p>Arth &amp; Vidya owner only. Every view and download is recorded.</p>
+  <form id="f-email" novalidate>
+    <label for="a-email">Admin email</label>
+    <input id="a-email" type="email" autocomplete="email" required>
+    <button class="b w" id="a-send" type="submit">Email me a code</button>
+    <p class="msg" id="a-msg"></p>
+  </form>
+</section>
+
+<!-- 2. EMAIL CODE -->
+<section class="gate" id="g-code" hidden>
+  <h1>📩 Step 1 of 2</h1>
+  <p>Type the 6-digit code we emailed to <b id="a-to"></b>.</p>
+  <form id="f-code" novalidate>
+    <input id="a-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button class="b w" id="a-check" type="submit">Continue</button>
+    <p class="msg" id="c-msg"></p>
+  </form>
+</section>
+
+<!-- 3a. SET UP AUTHENTICATOR (first time only) -->
+<section class="gate" id="g-enroll" hidden>
+  <h1>📱 Set up your second lock</h1>
+  <p>One time only. Open <b>Google Authenticator</b> on the <b>Arth &amp; Vidya phone</b>, tap <b>+</b> → <b>Scan a QR code</b>, and scan this. Do not screenshot it.</p>
+  <div class="qr"><img id="e-qr" alt="QR code for the authenticator app"></div>
+  <p style="font-size:13px">Can't scan? Choose "Enter a setup key" and type:</p>
+  <div class="secret" id="e-secret"></div>
+  <form id="f-enroll" novalidate>
+    <label for="e-code">6-digit code from the app</label>
+    <input id="e-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+    <button class="b w" id="e-go" type="submit">Finish setup</button>
+    <p class="msg" id="e-msg"></p>
+  </form>
+</section>
+
+<!-- 3b. AUTHENTICATOR CODE -->
+<section class="gate" id="g-mfa" hidden>
+  <h1>📱 Step 2 of 2</h1>
+  <p>Open Google Authenticator and type the code for <b>Arth &amp; Vidya admin</b>.</p>
+  <form id="f-mfa" novalidate>
+    <input id="m-code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+    <button class="b w" id="m-go" type="submit">Open dashboard</button>
+    <p class="msg" id="m-msg"></p>
+  </form>
+</section>
+
+<!-- NOT ALLOWED -->
+<section class="gate" id="g-no" hidden>
+  <h1>⛔ Not allowed</h1>
+  <p>This account is not an admin. You have been signed out.</p>
+  <a class="b w" href="/">Go to the website</a>
+</section>
+
+<p class="gate" id="g-wait" style="text-align:center">Loading…</p>
+
+<!-- DASHBOARD -->
+<div id="dash" hidden>
+  <div class="top"><b>Arth &amp; Vidya · Admin</b><span class="who" id="who"></span><button class="b y" id="refresh" type="button">↻ Refresh</button><button class="b l" id="logout" type="button">Log out</button></div>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-t="ov">Overview</button>
+    <button data-t="mem">Members</button>
+    <button data-t="reg">Workshop sign-ups</button>
+    <button data-t="enq">Enquiries &amp; feedback</button>
+    <button data-t="day">Daily report</button>
+    <button data-t="trf">Visitor behaviour</button>
+    <button data-t="act">Member activity</button>
+    <button data-t="aud">Audit log</button>
+  </nav>
+  <main>
+    <section id="t-ov">
+      <div class="kpis" id="kpis"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Visits, last 30 days</h3><div class="bars" id="ov-bars"></div><div class="axis" id="ov-axis"></div><p class="note">Every visit is counted anonymously.</p></div>
+        <div class="panel"><h3>New members, last 30 days</h3><div class="bars" id="ov-mbars"></div><div class="axis" id="ov-maxis"></div></div>
+        <div class="panel"><h3>Children by age group</h3><ul class="list" id="ov-age"></ul></div>
+        <div class="panel"><h3>Top cities</h3><ul class="list" id="ov-city"></ul></div>
+      </div>
+    </section>
+
+    <section id="t-mem" hidden>
+      <div class="tools">
+        <input class="grow" id="mf-q" placeholder="Search name, email, mobile, city…">
+        <select id="mf-age"><option value="">All age groups</option><option value="4-6">Has child 4–6</option><option value="7-9">Has child 7–9</option><option value="10-14">Has child 10–14</option></select>
+        <select id="mf-since"><option value="">Joined any time</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select>
+        <label><input type="checkbox" id="mf-inv"> Invites allowed only</label>
+        <button class="b" id="mf-csv" type="button">⬇️ Download list (Excel)</button>
+      </div>
+      <p class="count" id="mf-count"></p>
+      <div class="tw"><table><thead><tr><th>Joined</th><th>Parent</th><th>Email</th><th>Mobile</th><th>City</th><th>Children</th><th>Invites</th><th>Last seen</th><th>Logins</th></tr></thead><tbody id="mf-rows"></tbody></table></div>
+      <p class="note">To send an invite: tick <b>Invites allowed only</b>, download the list, and import it into Brevo → Contacts. Only invite families with <b>Invites = Yes</b>.</p>
+    </section>
+
+    <section id="t-reg" hidden>
+      <div class="tools"><input class="grow" id="rg-q" placeholder="Search…"><button class="b" id="rg-csv" type="button">⬇️ Download (Excel)</button></div>
+      <p class="count" id="rg-count"></p>
+      <div class="tw"><table><thead><tr><th>Date</th><th>Event</th><th>Parent</th><th>Email</th><th>Mobile</th><th>Invites</th><th>Member</th></tr></thead><tbody id="rg-rows"></tbody></table></div>
+    </section>
+
+    <section id="t-enq" hidden>
+      <div class="tools"><input class="grow" id="eq-q" placeholder="Search…"><select id="eq-kind"><option value="">All types</option><option value="feedback">Feedback</option><option value="story_request">Story requests</option><option value="school">Schools</option><option value="corporate">Companies</option><option value="partner">Brands / partners</option><option value="other">Other / contact</option></select><button class="b" id="eq-csv" type="button">⬇️ Download (Excel)</button></div>
+      <p class="count" id="eq-count"></p>
+      <div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Email</th><th>Mobile</th><th>Message</th></tr></thead><tbody id="eq-rows"></tbody></table></div>
+    </section>
+
+    <section id="t-day" hidden>
+      <div class="tools"><select id="dy-days"><option value="14">Last 14 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select>
+        <button class="b" id="dy-csv" type="button">⬇️ Download daily report (Excel)</button><span class="count" id="dy-note"></span></div>
+      <div class="kpis" id="dy-kpis"></div>
+      <div class="grid2">
+        <div class="panel"><h3>Visits per day</h3><div class="bars" id="dy-bars"></div><div class="axis" id="dy-axis"></div></div>
+        <div class="panel"><h3>Bounce rate per day <small style="color:var(--muted);font-weight:400">(left without doing anything)</small></h3><div class="bars red" id="dy-bbars"></div><div class="axis" id="dy-baxis"></div></div>
+      </div>
+      <div class="panel"><h3>Day by day</h3>
+        <div class="tw" style="max-height:none"><table><thead><tr><th>Day</th><th>Visits</th><th>People (est.)</th><th>Did something</th><th>Just left</th><th>Bounce %</th><th>Avg time</th><th>Pages / visit</th><th>Kids' Corner</th><th>Parents' Corner</th><th>Watched videos</th><th>Members</th><th>New joins</th></tr></thead><tbody id="dy-rows"></tbody></table></div>
+        <p class="note">"Just left" = opened one page and tapped nothing. "People" is an estimate: visitors who didn't tap "Allow" are counted once per visit.</p>
+      </div>
+    </section>
+
+    <section id="t-trf" hidden>
+      <div class="tools"><select id="tf-days"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><span class="count" id="tf-count"></span></div>
+      <div class="panel"><h3>Join funnel <small style="color:var(--muted);font-weight:400">(where people drop off before joining)</small></h3><ul class="list funnel" id="tf-funnel"></ul></div>
+      <div class="grid2">
+        <div class="panel"><h3>Most-used buttons &amp; links</h3><ul class="list" id="tf-clicks"></ul></div>
+        <div class="panel"><h3>Videos opened</h3><ul class="list" id="tf-videos"></ul></div>
+        <div class="panel"><h3>Top pages</h3><ul class="list" id="tf-pages"></ul></div>
+        <div class="panel"><h3>Where people leave (exit pages)</h3><ul class="list" id="tf-exit"></ul></div>
+        <div class="panel"><h3>First page people land on</h3><ul class="list" id="tf-land"></ul></div>
+        <div class="panel"><h3>Where visitors come from</h3><ul class="list" id="tf-ref"></ul></div>
+        <div class="panel"><h3>Busiest hours (India time)</h3><div class="bars" id="tf-hours"></div><div class="axis"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>11 pm</span></div></div>
+        <div class="panel"><h3>Busiest days of the week</h3><ul class="list" id="tf-wday"></ul></div>
+        <div class="panel"><h3>Devices</h3><ul class="list" id="tf-dev"></ul></div>
+        <div class="panel"><h3>Downloads &amp; links to other sites</h3><ul class="list" id="tf-out"></ul></div>
+        <div class="panel"><h3>Forms started vs sent</h3><ul class="list" id="tf-forms"></ul></div>
+        <div class="panel"><h3>How far people scroll</h3><ul class="list" id="tf-scroll"></ul></div>
+      </div>
+    </section>
+
+    <section id="t-act" hidden>
+      <p class="note" style="margin-top:0">Parents' own actions only (logins, forms, workshop pages). Children's activity is never recorded.</p>
+      <div class="tw"><table><thead><tr><th>When</th><th>Parent</th><th>Action</th><th>Detail</th></tr></thead><tbody id="ac-rows"></tbody></table></div>
+    </section>
+
+    <section id="t-aud" hidden>
+      <div class="tw"><table><thead><tr><th>When</th><th>Admin</th><th>Action</th></tr></thead><tbody id="au-rows"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<script src="supabase.js"></script>
+<script src="av-track.js"></script>
+<script src="av-auth.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

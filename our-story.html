@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><script>/*avkeep*/(function () {
+var HOME = 'arthvidya.co.in', W = window;
+function ok(k) { return /^av[-_]/.test(k) && !/^av-keep/.test(k) && k !== 'av-progress-bak'; }
+function collect() { var o = {}; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (ok(k)) o[k] = localStorage.getItem(k); } } catch (e) {} return o; }
+function J(s) { try { return JSON.parse(s); } catch (e) { return undefined; } }
+function uniq(a, f) { var seen = {}, out = []; a.forEach(function (x) { var k = f(x); if (!seen[k]) { seen[k] = 1; out.push(x); } }); return out; }
+function sk(x) { return x && x.at ? String(x.at) + (x.t || '') + (x.x || '') : JSON.stringify(x); }
+function kidMerge(a, b) {
+a.stars = Math.max(a.stars || 0, b.stars || 0); a.riddles = Math.max(a.riddles || 0, b.riddles || 0);
+a.videos = a.videos || {}; for (var v in (b.videos || {})) a.videos[v] = Math.max(a.videos[v] || 0, b.videos[v]);
+a.badges = uniq((a.badges || []).concat(b.badges || []), String);
+a.quiz = uniq((a.quiz || []).concat(b.quiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+a.log = uniq((a.log || []).concat(b.log || []), sk).sort(function (x, y) { return y.at - x.at; }).slice(0, 300);
+a.cid = a.cid || b.cid; a.owner = a.owner || b.owner; a.created = Math.min(a.created || 9e15, b.created || 9e15);
+return a;
+}
+function mergeProgress(a, b) {
+if (!b || !b.kids) return a; if (!a || !a.kids) return b;
+var out = JSON.parse(JSON.stringify(a)); b = JSON.parse(JSON.stringify(b));
+var trash = uniq((out.trash || []).concat(b.trash || []), function (t) { return t.id; });
+function binned(k) { return trash.some(function (t) { return t.id === k.id && (t.removedAt || 0) > (k.restoredAt || 0); }); }
+b.kids.forEach(function (k) {
+var m = out.kids.filter(function (x) { return x.id === k.id || (k.cid && x.cid === k.cid); })[0]
+|| out.kids.filter(function (x) { return String(x.name).trim().toLowerCase() === String(k.name).trim().toLowerCase() && (!x.owner || !k.owner || x.owner === k.owner); })[0];
+if (m) kidMerge(m, k); else out.kids.push(k);
+});
+out.kids = out.kids.filter(function (k) { return !binned(k); });
+out.trash = trash.filter(function (t) { return !out.kids.some(function (k) { return k.id === t.id; }); }).slice(0, 12);
+out.parentQuiz = uniq((out.parentQuiz || []).concat(b.parentQuiz || []), sk).sort(function (x, y) { return x.at - y.at; }).slice(-10);
+out.seen = { quizAt: Math.max((out.seen || {}).quizAt || 0, (b.seen || {}).quizAt || 0) };
+if (!out.active || !out.kids.some(function (k) { return k.id === out.active; })) out.active = out.kids[0] ? out.kids[0].id : null;
+out.updatedAt = Math.max(out.updatedAt || 0, b.updatedAt || 0, Date.now());
+return out;
+}
+function mergeValue(key, mine, inc) {
+if (mine == null) return inc; if (inc == null || mine === inc) return mine;
+var a = J(mine), b = J(inc);
+if (key === 'av-progress') return JSON.stringify(mergeProgress(a, b));
+if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify(uniq(a.concat(b), sk));
+if (a && b && typeof a === 'object' && typeof b === 'object') { var o = {}, k; for (k in b) o[k] = b[k]; for (k in a) o[k] = a[k]; return JSON.stringify(o); }
+return mine;
+}
+function mergeAll(data) {
+try {
+var cur = collect(); localStorage.setItem('av-keep-bak', JSON.stringify({ at: Date.now(), data: cur }));
+for (var k in data) if (ok(k)) { var v = mergeValue(k, cur[k], data[k]); if (v != null && v !== cur[k]) localStorage.setItem(k, v); }
+} catch (e) {}
+}
+function enc(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function dec(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+W.AVKEEP = { collect: collect, mergeAll: mergeAll, mergeProgress: mergeProgress };
+var h = location.hostname;
+try {
+if (h === HOME) {
+var m = /(?:^#|&)avkeep=([^&]*)/.exec(location.hash);
+if (m) { var d = J(dec(m[1])); if (d) mergeAll(d); var hh = /&h=([^&]*)/.exec(location.hash); history.replaceState(null, '', location.pathname + location.search + (hh ? '#' + decodeURIComponent(hh[1]) : '')); }
+} else if (h === 'www.' + HOME || h === 'arthandvidya.netlify.app') {
+var g = (sessionStorage.getItem('av-keep-n') || '0|0').split('|'), n = Date.now() - g[1] < 20000 ? +g[0] : 0;
+if (n < 2) {
+sessionStorage.setItem('av-keep-n', (n + 1) + '|' + Date.now());
+var data = collect(), s = JSON.stringify(data), sent = J(localStorage.getItem('av-keep-sent') || '{}') || {};
+var tag = s.length + ':' + s.slice(-40), extra = '';
+if (s !== '{}' && !(sent.tag === tag && sent.n >= 3)) { extra = '#avkeep=' + enc(s) + (location.hash.length > 1 ? '&h=' + encodeURIComponent(location.hash.slice(1)) : ''); localStorage.setItem('av-keep-sent', JSON.stringify({ tag: tag, n: sent.tag === tag ? sent.n + 1 : 1 })); }
+location.replace('https://' + HOME + location.pathname + location.search + (extra || location.hash));
+}
+}
+} catch (e) {}
+})();</script><meta charset="utf-8"><title>Arth &amp; Vidya</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/about#story"><link rel="canonical" href="/about#story"><script>location.replace("/about#story")</script></head><body><a href="/about#story">Our story</a><script src="/av-track.js"></script></body></html>
