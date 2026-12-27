@@ -212,6 +212,8 @@
     /* coins: always the same 24 (2 in the hero + 22 along the trail), never on text, buttons, the film, the TV or a character */
     var keep = [].map.call(home.querySelectorAll('[data-keep] h1,[data-keep] h2,[data-keep] p,[data-keep] .w-go>*,[data-keep]>button,[data-keep-box]'), function (e) { return rectOf(e, hb, 14, 12); });
     [].forEach.call(home.querySelectorAll('.w-ch'), function (e) { var r = e.getBoundingClientRect(), ix = r.width * .12, iy = r.height * .06; keep.push([r.left - hb.left + ix, r.top - hb.top + iy, r.right - hb.left - ix, r.bottom - hb.top - iy]); });
+    /* never on the wooden 'Meet …' signs */
+    [].forEach.call(home.querySelectorAll('.w-sign'), function (e) { keep.push(rectOf(e, hb, 10, 8)); });
     /* nothing to collect behind the running Arth: coins belong in front of him */
     [].forEach.call(home.querySelectorAll('.w-arthrun'), function (e) { var r = e.getBoundingClientRect(); keep.push([r.left - hb.left - r.width * 2.2, r.top - hb.top - 90, r.right - hb.left, r.bottom - hb.top + 30]); });
     var used = [], half44 = big ? 27 : 24;
