@@ -4,6 +4,18 @@
   var AV=window.AV,$=function(i){return document.getElementById(i)};
   var next=AV.nextPage('home.html');
   function enter(){location.replace('/'+next)}
+  /* after joining: a welcome screen with a Subscribe-on-YouTube button (YouTube asks the parent to confirm), then Continue */
+  function welcome(){
+    var hi=false;try{hi=localStorage.getItem('av-lang')==='hi'}catch(e){}
+    var T=hi?{h:'Arth & Vidya परिवार में आपका स्वागत है! 🎉',p:'हर नई money story सबसे पहले देखें: हमारा YouTube channel subscribe करें।',s:'▶ YouTube पर Subscribe करें',c:'आगे बढ़ें →',n:'Subscribe free है। YouTube एक बार पूछेगा, बस "Subscribe" दबाएँ।'}
+            :{h:'Welcome to the Arth & Vidya family! 🎉',p:'Never miss a new money story: subscribe to our YouTube channel.',s:'▶ Subscribe on YouTube',c:'Continue →',n:'It\'s free. YouTube will ask you once; just tap "Subscribe".'};
+    var f=$('f-code');if(!f){enter();return}[].forEach.call(f.parentNode.children,function(el){if(el!==f)el.style.display='none'});
+    f.innerHTML='<div class="ha-welcome" style="text-align:center;padding:6px 4px 2px"><h3 style="margin:0 0 8px;font:800 1.35rem/1.25 \'Baloo 2\',system-ui,sans-serif">'+T.h+'</h3><p style="margin:0 0 14px">'+T.p+'</p>'+
+      '<a id="ha-yt" href="https://www.youtube.com/@ArthAndVidya?sub_confirmation=1" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 24px;background:#E62117;color:#fff;font:800 1.1rem/1.2 \'Baloo 2\',system-ui,sans-serif;text-decoration:none;border-radius:26px 18px 28px 16px/18px 28px 16px 26px;box-shadow:0 4px 0 #A3160F">'+T.s+'</a>'+
+      '<p style="margin:10px 0 14px;font-size:.88rem;opacity:.8">'+T.n+'</p><button type="button" id="ha-go" class="btn btn-ghost" style="min-height:48px">'+T.c+'</button></div>';
+    $('ha-yt').addEventListener('click',function(){try{AV.track('click','Subscribe YouTube (after joining)')}catch(e){}$('ha-go').textContent=T.c});
+    $('ha-go').addEventListener('click',enter);$('ha-go').focus();
+  }
 
   /* ---- views ---- */
   var views=['home','join','check','login','wait'];
@@ -83,7 +95,7 @@
         try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'new-member',name:d.name,mobile:'+91'+d.mob,email:flow.email}).toString()})}catch(x){}
       }
       AV.track('join_step',flow.mode==='join'?'joined':'logged in');
-      return Promise.all(jobs).then(function(){say('c-msg','Welcome to the Arth & Vidya family! 🎉',true);setTimeout(enter,600)});
+      return Promise.all(jobs).then(function(){if(flow.mode==='join')return welcome();say('c-msg','Welcome back! 🎉',true);setTimeout(enter,600)});
     }).catch(function(err){AV.track('join_step','code failed');say('c-msg',AV.niceError(err),false);btn.disabled=false});
   });
   $('c-code').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,6);if(this.value.length===6)$('f-code').requestSubmit&&$('f-code').requestSubmit()});
