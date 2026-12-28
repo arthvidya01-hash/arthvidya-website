@@ -39,3 +39,11 @@
 .char.village .art.photo{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9;border-radius:28px!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:hidden;padding:0!important;background:none!important;box-shadow:0 10px 28px rgba(31,42,68,.18)}
 .char.village .art.photo img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:0!important;transform:none!important;position:static!important}
 .char.village .art.photo::before,.char.village .art.photo::after{display:none!important}
+
+/* ---------- Worksheets: each chapter's picture matches its story; gullak at the top ---------- */
+.ws-card .art.chimg{padding:0!important;height:auto!important;aspect-ratio:16/9;background:none!important;display:block;overflow:hidden}
+.ws-card .art.chimg img{width:100%!important;height:100%!important;max-width:none;object-fit:cover;margin:0!important;display:block}
+.ws-card .art.chimg .ws-badge{position:absolute;z-index:1}
+.wk-art:has(.wk-gullak){aspect-ratio:auto!important;height:auto;display:flex;justify-content:center}
+.wk-art .wk-gullak{position:static!important;width:auto!important;height:160px!important;max-height:160px}
+.wk-art:has(.wk-gullak) .mu{display:none}
