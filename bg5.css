@@ -29,3 +29,7 @@
 /* ---------- What's new: the cotton field at the top ---------- */
 .wn-page{background:linear-gradient(180deg,rgba(255,250,240,.78) 0,rgba(255,250,240,.9) 260px,#fffaf0 420px),url(/bg5/field.webp) center top/100% auto no-repeat!important}
 @media (max-width:759px){.wn-page{background-size:180% auto!important}}
+
+/* the next section's grass hill sat on top of the paved street: hide it and fade the street softly into the green section instead */
+.w-hero+.w-tv>.w-edge{display:none}
+.w-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(192,229,172,0),#C0E5AC)}
