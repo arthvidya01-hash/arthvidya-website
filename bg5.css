@@ -1,8 +1,8 @@
-/* bg5.css: Episode 5 backgrounds (Arth & Vidya's real home street, their room, the cotton field).
-   To switch ALL of this off: remove the bg5.py line from tools/publish.sh (or delete this file's <link>). Nothing else depends on it. */
+/* bg5.css: website backgrounds from the episodes (Sundergaav market from Episode 4 Part 2; cotton field from Episode 5).
+   To switch ALL of this off: remove the bg5.py line from tools/publish.sh. The Episode 5 home street pictures stay in /bg5 for later. */
 
 /* ---------- Home page first screen: their home street ---------- */
-.w-hero{position:relative;background:#cfe9f7 url(/bg5/home-street-phone.webp) center bottom/cover no-repeat!important}
+.w-hero{position:relative;background:#cfe9f7 url(/bg5/market-phone.webp) center bottom/cover no-repeat!important}
 .w-hero>.w-herohills,.w-hero .w-sunp,.w-hero .w-vill,.w-hero .w-ground,
 .w-hero .w-scene img[src*="p-cloud"],.w-hero .w-scene img[src*="p-hen"],.w-hero .w-scene img[src*="p-grass"]{display:none!important}
 /* keep the words easy to read: a soft light wash behind the text */
@@ -12,18 +12,18 @@
 .w-hero .w-cap{position:relative;background:rgba(255,250,240,.9);border-radius:18px;padding:10px 14px;margin-top:6px;box-shadow:0 4px 16px rgba(31,42,68,.12)}
 .w-hero .w-cointip{background:none;box-shadow:none;padding:4px 0 0}
 @media (min-width:760px){
-  .w-hero{background-image:url(/bg5/home-street.webp)!important;background-position:45% bottom!important}
+  .w-hero{background-image:url(/bg5/market.webp)!important;background-position:60% bottom!important}
   .w-hero::before{background:linear-gradient(90deg,rgba(255,250,240,.95) 0,rgba(255,250,240,.88) 30%,rgba(255,250,240,.35) 44%,rgba(255,250,240,0) 54%)}
   .w-hero .w-cap{background:none;box-shadow:none;padding:0}
 }
-@media (min-width:760px) and (max-width:1200px){.w-hero{background-image:url(/bg5/home-street-m.webp)!important}}
+@media (min-width:760px) and (max-width:1200px){.w-hero{background-image:url(/bg5/market-m.webp)!important}}
 
 /* ---------- Kids' Corner top: their room ---------- */
-.ck-hero{background:linear-gradient(180deg,rgba(255,250,240,.5),rgba(255,250,240,.15) 60%,rgba(255,250,240,.6)),url(/bg5/room.webp) center bottom/cover no-repeat!important}
+.ck-hero{background:linear-gradient(180deg,rgba(255,250,240,.5),rgba(255,250,240,.15) 60%,rgba(255,250,240,.6)),url(/bg5/market-tree.webp) center 70%/cover no-repeat!important}
 .ck-hero>.cd{display:none}
 
 /* ---------- Parents' Corner and About: their home, softly faded ---------- */
-.cp-top,.ab-hero{background:linear-gradient(180deg,rgba(255,250,240,.9),rgba(255,250,240,.82) 55%,rgba(255,250,240,.95)),url(/bg5/home-front.webp) center 30%/cover no-repeat!important}
+.cp-top,.ab-hero{background:linear-gradient(180deg,rgba(255,250,240,.9),rgba(255,250,240,.82) 55%,rgba(255,250,240,.95)),url(/bg5/market-wide.webp) center 40%/cover no-repeat!important}
 .cp-top>.cd,.ab-hero>.cd{display:none}
 
 /* ---------- What's new: the cotton field at the top ---------- */
