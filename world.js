@@ -100,9 +100,9 @@
   }
   function collect(c) {
     var id = idOf(c); if (!id || got.indexOf(id) !== -1) return; got.push(id); save(got); sfx('clink');
-    var r = c.getBoundingClientRect(), to = ((ctBox && !ctBox.hidden ? ctBox : $('w-book-btn')) || document.body).getBoundingClientRect();
-    function land() { if (logo) { logo.classList.remove('bump'); void logo.offsetWidth; logo.classList.add('bump'); } var k = refresh(); if (k >= 10) award('coin10'); if (k >= COINS.length && COINS.length) award('allcoins'); }
-    if (!reduce && c.animate && logo) {
+    var r = c.getBoundingClientRect(), gul = window.__avGullak && window.__avGullak(), to = (gul || (ctBox && !ctBox.hidden ? ctBox : $('w-book-btn')) || document.body).getBoundingClientRect();
+    function land() { if (gul) { gul.classList.remove('hop'); void gul.offsetWidth; gul.classList.add('hop'); var pl = document.createElement('span'); pl.className = 'w-plus'; pl.textContent = '+₹1'; pl.style.left = '38%'; pl.style.top = '70%'; gul.parentNode.appendChild(pl); if (pl.animate) pl.animate([{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(-60px)', opacity: 0 }], { duration: 900 }).onfinish = function () { pl.remove(); }; else setTimeout(function () { pl.remove(); }, 900); } if (logo) { logo.classList.remove('bump'); void logo.offsetWidth; logo.classList.add('bump'); } var k = refresh(); if (k >= 10) award('coin10'); if (k >= COINS.length && COINS.length) award('allcoins'); }
+    if (!reduce && c.animate && (logo || gul)) {
       var fly = document.createElement('div'); fly.className = 'w-fly'; fly.style.left = r.left + 'px'; fly.style.top = r.top + 'px'; fly.style.width = r.width + 'px'; fly.style.height = r.height + 'px';
       fly.appendChild(c.firstChild.cloneNode(true)); document.body.appendChild(fly);
       var dx = to.left + to.width / 2 - r.left - r.width / 2, dy = to.top + to.height / 2 - r.top - r.height / 2;
@@ -348,6 +348,32 @@
     [bA, bV].forEach(function (bt) { bt.addEventListener('click', function () { var s = bt._spr; if (s && s.ready && !busy) play(s, REACT, 0); }); });
     setTimeout(loop, 900);
   })();
+
+  /* ---- hero chase with a purpose: Arth catches the coins, then drops one in the gullak; Vidya adds a note.
+     Timed to the 10-second run cycle in the CSS (run 0–46%, at the gullak 49–92%). */
+  (function () {
+    var ch = $('w-chase'); if (!ch || reduce) return;
+    var run = ch.querySelector('.w-rA'), bA = ch.querySelector('.w-rAd'), bV = ch.querySelector('.w-rV'), gol = ch.querySelector('.w-cgolu'); if (!run || !bA || !bV || !gol) return;
+    var T = 10000, DROP = [[1, 230], [2, 230], [3, 230], [4, 230], [5, 110], [6, 105], [7, 110], [8, 250], [9, 290], [10, 290], [11, 0]], LAND = 1245, timers = [];
+    function play(s, seq, i) { if (!s || i >= seq.length) return; s.show(seq[i][0]); if (seq[i][1]) timers.push(setTimeout(function () { play(s, seq, i + 1); }, seq[i][1])); }
+    function hop() { gol.classList.remove('hop'); void gol.offsetWidth; gol.classList.add('hop'); }
+    function cycle() {
+      timers.forEach(clearTimeout); timers = [];
+      var sA = bA._spr, sV = bV._spr; if (!sA || !sV) return;
+      if (!sA.ready) sA.load(); if (!sV.ready) sV.load();
+      sA.show(0); sV.show(0);
+      timers.push(setTimeout(function () { play(sA, DROP, 0); }, T * .5));
+      timers.push(setTimeout(hop, T * .5 + LAND));
+      timers.push(setTimeout(function () { play(sV, DROP, 0); }, T * .66));
+      timers.push(setTimeout(hop, T * .66 + LAND));
+      timers.push(setTimeout(function () { sV.show(0); }, T * .9));
+    }
+    run.addEventListener('animationstart', cycle); run.addEventListener('animationiteration', cycle);
+    var a = run.getAnimations ? run.getAnimations()[0] : null; if (a && a.currentTime < 400) cycle();
+  })();
+
+  /* coins tapped near the top of the page fly into the hero gullak */
+  window.__avGullak = function () { var g = document.querySelector('#w-chase .w-cgolu'); if (!g) return null; var r = g.getBoundingClientRect(); return (r.bottom > 0 && r.top < innerHeight && r.width) ? g : null; };
 
   /* ================= 4. the TV: real episodes ================= */
   var reel = $('w-reel'), prev = $('w-prev'), next = $('w-next'), FREE = 'oT4PNeUzQI4';

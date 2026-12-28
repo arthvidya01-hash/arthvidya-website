@@ -21,7 +21,7 @@
       if (document.hidden) return;
       list.forEach(function (s) {
         if (!s.ready || !s.vis) return; s.t++;
-        var fr = s.kind === 'run' ? s.t % 8 : (s.t % 6) + ((s.t % 44) < 2 ? 6 : 0);
+        var fr = s.kind === 'run' ? s.t % 8 : s.kind === 'drop' ? Math.min(s.t % (s.n + 22), s.n - 1) : (s.t % 6) + ((s.t % 44) < 2 ? 6 : 0);
         s.node.style.backgroundPosition = (fr / (s.n - 1) * 100) + '% 0';
       });
     }, 110);
