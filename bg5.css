@@ -33,3 +33,9 @@
 /* the next section's grass hill sat on top of the paved street: hide it and fade the street softly into the green section instead */
 .w-hero+.w-tv>.w-edge{display:none}
 .w-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;pointer-events:none;z-index:0;background:linear-gradient(180deg,rgba(192,229,172,0),#C0E5AC)}
+
+/* ---------- About: "Where it all happens", the new Sundergaav, shown wide and big ---------- */
+.char.village{grid-column:1/-1}
+.char.village .art.photo{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:16/9;border-radius:28px!important;clip-path:none!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:hidden;padding:0!important;background:none!important;box-shadow:0 10px 28px rgba(31,42,68,.18)}
+.char.village .art.photo img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;border-radius:0!important;transform:none!important;position:static!important}
+.char.village .art.photo::before,.char.village .art.photo::after{display:none!important}
