@@ -1,0 +1,4 @@
+/* Road option A: one cartoon dirt-and-stone path the same colour from top to bottom, with a bold outline */
+#w-journey path[fill="url(#wj-g)"]{fill:#E9C98F!important}
+#w-journey > path:first-of-type{stroke:#7A4E24!important;stroke-opacity:.85!important;stroke-width:7!important}
+#w-journey > path:nth-of-type(2){stroke:#FFF3D2!important;stroke-opacity:.9!important;stroke-width:3!important}

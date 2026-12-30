@@ -1,0 +1,38 @@
+/* palette.css: ONE colour palette for the whole site (Arth's yellow, Vidya's teal, Sundergaav green, gullak orange, cream).
+   To switch it off: remove the palette.py line from tools/publish.sh. */
+:root{
+  --pal-cream:#FFF6E3; --pal-cream2:#FFFBF1; --pal-card:#FFFDF7;
+  --pal-ink:#1F2A44; --pal-soft:#4A5470;
+  --pal-gold:#F6B420; --pal-gold-dk:#B97400;
+  --pal-teal:#12A39A; --pal-teal-dk:#095E5A;
+  --pal-leaf:#4DB36B; --pal-leaf-dk:#2B8757; --pal-green:#CDEBB4; --pal-green2:#E6F3D6;
+  --pal-orange:#F2643D; --pal-sky:#BDE7F5; --pal-sky2:#E6F6EE; --pal-night:#141736;
+  /* the older names used by some pages now point to the same colours */
+  --gold:var(--pal-gold); --gold-dk:var(--pal-gold-dk); --gold-soft:#FFF1D0; --ink:var(--pal-ink); --ink2:var(--pal-soft);
+  --k-blue:var(--pal-teal); --k-green:var(--pal-leaf); --sky:var(--pal-teal); --berry:var(--pal-orange); --saffron:var(--pal-orange); --saffron-dk:#C9461F;
+  --cream:var(--pal-card); --sand:#FFF1D0;
+  --tint-gold:#FFF1D0; --tint-teal:#DDF3EF; --tint-green:var(--pal-green2); --tint-sky:var(--pal-sky2); --tint-rose:#FFF1D0; --tint-lilac:#DDF3EF;
+}
+body.world{--w-pink:var(--pal-orange)}
+
+/* section backgrounds: only three tones (sky for the top of a page, Sundergaav green, cream) */
+.ck-riddle,.pk-sample{--g1:var(--pal-sky)!important;--g2:var(--pal-sky2)!important}
+.ck-play,.ck-bye,.wk-how,.pk-grown,.ab-team,.ab-story,.cp-top,.pp-top{--g1:var(--pal-cream)!important;--g2:#FFF1DA!important}
+.cp-set,.ab-join,.mh-inv,.cp-tools,.ab-bel,.wk-cards,.mh-learn,.pp-body{--g1:var(--pal-cream)!important;--g2:var(--pal-cream)!important}
+.ck-more,.cp-ladder,.wk-top{--g1:var(--pal-green)!important;--g2:var(--pal-green2)!important}
+
+/* home page sections: the pink, peach and purple bands become cream, green or sky */
+.w-sec.w-tv{--g1:#BFE6A6!important;--g2:var(--pal-green)!important}
+.w-sec.R:not(.w-ppg):not(.w-calm){--g1:var(--pal-cream)!important;--g2:#FFF1DA!important}
+.w-sec.w-iq{--g1:var(--pal-green)!important;--g2:var(--pal-green2)!important}
+.w-sec.w-ppg{--g1:var(--pal-cream)!important;--g2:#FFF1DA!important}
+.w-sec.w-dark{--g1:#232A5C!important;--g2:var(--pal-night)!important}
+.w-sec.w-calm:not(.w-habit):not(.w-join){--g1:var(--pal-green)!important;--g2:var(--pal-green2)!important}
+.w-sec.w-habit{--g1:var(--pal-sky2)!important;--g2:#F1FAF6!important}
+.w-sec.w-join,.w-sec.w-band{--g1:var(--pal-cream)!important;--g2:var(--pal-cream2)!important}
+
+/* buttons: yellow is the main action everywhere, teal the second, orange only for "play" */
+.w-btn.w-pink,.btn-pink,a.w-pink{background:var(--pal-teal)!important;color:#fff!important}
+
+/* Worksheet and journey chapter colours (purple, pink, blue) become the palette */
+.ws-card .art{--bg:var(--pal-sky2)}

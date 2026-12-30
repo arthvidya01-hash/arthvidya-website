@@ -95,7 +95,7 @@ function mark(l){[].forEach.call(document.querySelectorAll('[data-lang]'),functi
 document.addEventListener('DOMContentLoaded',function(){mark(hi?'hi':'en')});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;var l=b.getAttribute('data-lang');try{localStorage.setItem('av-lang',l)}catch(x){}
 if(l==='hi'){if(window.AVHindi){AVHindi.on();mark(l)}else{var s=document.createElement('script');s.src='/corners-hi.js';s.onload=function(){AVHindi.on();mark(l)};document.head.appendChild(s)}}else{if(window.AVHindi)AVHindi.off();mark(l)}});})();</script>
-<style>.jr-newtag{display:inline-block;background:#F2643D;color:#fff;font:700 .8rem/1 "Baloo 2",system-ui;padding:5px 9px 4px;border-radius:12px 8px 14px 6px/8px 14px 6px 12px;margin-bottom:4px}.qz-o:disabled{cursor:default}</style></head>
+<style>.jr-newtag{display:inline-block;background:#F2643D;color:#fff;font:700 .8rem/1 "Baloo 2",system-ui;padding:5px 9px 4px;border-radius:12px 8px 14px 6px/8px 14px 6px 12px;margin-bottom:4px}.qz-o:disabled{cursor:default}</style><link rel="stylesheet" href="/palette.css"></head>
 <body class="world wc wold wk pg-journey" data-need="journey">
 <a class="sr" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
@@ -129,7 +129,7 @@ if(l==='hi'){if(window.AVHindi){AVHindi.on();mark(l)}else{var s=document.createE
     <div class="sec-head" style="margin-bottom:18px">
       <span class="tag">Money Smart Journey</span>
       <h1 style="margin-top:12px">Watch. Play. <span class="hl">Earn a badge!</span></h1>
-      <p>Every story is a stop. Watch it, play the quiz, then play the worksheet games or print them. Win a badge at each stop. Five badges make you a <b>Money Smart Kid</b>!</p>
+      <p>Every story is a stop. Watch it, play the quiz, then play the worksheet games or print them. Win a badge at each stop. Six badges make you a <b>Money Smart Kid</b>!</p>
     </div>
     <div class="jr-progress"><div class="jr-badges" id="jr-badges"></div><div class="jr-count" id="jr-count">0 of 6 badges</div></div>
   </div>
